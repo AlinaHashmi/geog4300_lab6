@@ -87,7 +87,29 @@ map <- st_read("data/lab6_gee_lstdata.gpkg")
 **Question 4** _Create univariate models for each of the variables listed in question 1, with LST as the dependent variable. Print the summary of each model. Write a summary of those results that indicates the direction, magnitude, and significance for each model coefficient._
 
 ```{r}
+#ndvi 
+ndvi_model <- lm(lst_c ~ ndvi, data = lab6_data_nogeom)
+summary(ndvi_model)
 
+#impervious_pct
+imperviouspct_model <- lm(lst_c ~ impervious_pct, data = lab6_data_nogeom)
+summary(imperviouspct_model)
+
+#tree_cover_pct
+treecover_model <- lm(lst_c ~ tree_cover_pct, data = lab6_data_nogeom)
+summary(treecover_model)
+
+#prism_ppt_mm
+prism_model <- lm(lst_c ~ prism_ppt_mm, data = lab6_data_nogeom)
+summary(prism_model)
+
+#slope
+slope_model <- lm(lst_c ~ slope, data = lab6_data_nogeom)
+summary(slope_model)
+
+#elevation
+elevation_model <- lm(lst_c ~ elevation, data = lab6_data_nogeom)
+summary(elevation_model)
 ```
 
 {Discussion here}
