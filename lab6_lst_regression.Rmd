@@ -53,10 +53,22 @@ We will start by exploring the distribution of our variables.
 **Question 1** _Create histograms for LST, NDVI, impervious surface, tree cover, precipitation, slope, and elevation. Based on these graphs, assess the normality of these variables._
 
 ```{r}
-par(mfrow = c(1, 3))
-hist(lab6_data$lst_c)
-hist(lab6_data$ndvi)
-hist(lab6_data$)
+lab6_data_nogeom <- lab6_data %>%
+  st_drop_geometry()
+
+hist_data <- lab6_data_nogeom %>%
+  select(
+    lst_c, ndvi, impervious_pct, tree_cover_pct,prism_ppt_mm, slope, elevation
+  ) %>%
+  pivot_longer(
+    c(lst_c, ndvi, impervious_pct, tree_cover_pct, prism_ppt_mm, slope, elevation),
+    names_to = "variable",
+    values_to = "value"
+  )
+
+ggplot(hist_data, aes(x = value)) +
+  geom_histogram(bins = 30) +
+  facet_wrap(~ variable, scales = "free", ncol = 3)
 ```
 
 {Your assessment of the variables' normality goes here.}
