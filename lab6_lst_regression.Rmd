@@ -150,7 +150,17 @@ summary(model_multivariate)
 
 **Question 6** _Summarize the results of the multivariate model. What are the direction, magnitude, and significance of each coefficient? How did it change from the univariate models you created in Q4 (if at all)? What do the R2 and F-statistic values tell you about overall model fit?_
 
-{Response goes here}
+Tree canopy coverage: The direction of the coefficient is negative with a magnitude of 0.371. It is still statistically significant with a p-value of <2e-16. This is similar to the coefficient in Q4 which was 0.377 and had the same p-value. 
+
+Impervious surfaces: The direction of the coefficient is negative with a magnitude of 0.018. It is still statistically significant with a p-value of <2e-16. The direction and magnitude both have changed compared to Q4 with the direction being positive and the magnitude being 0.053. This means that the original finding could have been attributed to another variable or that another variable also had an affect.
+
+Precipitation: The direction of the coefficient is negative with a magnitude of 0.0035. It is no longer statistically significant with a p-value of 0.0987 compared to Q4 which had a p-value of <2e-16. The coefficient's magnitude has also decreased from 0.149.
+
+Slope: The direction of the coefficient is negative with a magnitude of 0.223. It is still statistically significant with a p-value of <2e-16. However, the magnitude has decreased from Q4 which was previously 0.565. Areas with steeper slopes tended to have more tree canopy coverage which is why the magnitude decreased.
+
+Elevation: The direction of the coefficient is positive with a magnitude of 0.005. It is still statistically significant with a p-value of <2e-16. The magnitude increased from Q4, which was previously 3.035e-03.
+
+An R^2 of 0.6528 tells us that model explains 65% of our findings. Additionally, a F-statistic of 4450 means that it is very statistically significant.
 
 **Question 7** _Use a histogram and a map to assess the normality of residuals and any spatial autocorrelation. Summarise any notable patterns that you see._
 
