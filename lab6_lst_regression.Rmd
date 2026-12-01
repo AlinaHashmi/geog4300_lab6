@@ -79,19 +79,19 @@ The variables that have a normal distribution are LST and NDVI. For LST, this me
 
 ```{r}
 lstc_map <- tm_shape(lab6_data) +
-  tm_polygons(fill = "lst_c", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "lst_c", style = "fisher", palette = "-RdYlBu", col_alpha = 0)
 
 ndvi_map <- tm_shape(lab6_data) +
-  tm_polygons(fill = "ndvi", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "ndvi", style = "fisher", palette = "Greens", col_alpha = 0)
 
 impervious_map <- tm_shape(lab6_data) +
   tm_polygons(fill = "impervious_pct", style = "fisher", col_alpha = 0)
 
 treecover_map <- tm_shape(lab6_data) +
-  tm_polygons(fill = "tree_cover_pct", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "tree_cover_pct", style = "fisher", palette = "Greens", col_alpha = 0)
 
 precip_map <- tm_shape(lab6_data) +
-  tm_polygons(fill = "prism_ppt_mm", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "prism_ppt_mm", style = "fisher", palette = "Blues", col_alpha = 0)
 
 slope_map <- tm_shape(lab6_data) +
   tm_polygons(fill = "slope", style = "fisher", col_alpha = 0)
@@ -192,7 +192,7 @@ The values for the variables are all under 2.7, which are considered to be low a
 
 After running the multivariate model, tree canopy coverage and slope are the two variables that have the most affect on cooling land surface temperatures while precipitation has slightly less of an affect on land surface temperatures compared to the other variables. On the other hand, elevation has a slight positive correlation with land surface temperatures and tends to increase surface temperatures as elevations increase. 
 
-I believe this model provides somewhat meaningful results. According to the R^2 values, which is a measure of goodness of fit, 65% of the findings can be explained by the model. This is an average value for R^2 meaning that this model is not the greatest fit but is still adequate.
+I believe this model provides somewhat meaningful results. According to the R^2 values, which is a measure of goodness of fit, 65% of the findings can be explained by the model. This is an average value for R^2 meaning that this model is not the greatest fit but is still adequate. Since tree canopy coverage was derived from satellite data, there could be some issue gathering land surface temperature as the tree canopy would be captured instead. It might also be difficult to accurately capture the land surface temperature of impervious surfaces through satellite data. 
 
 **Disclosure of assistance:** _Besides class materials, what other sources of assistance did you use while completing this lab? These can include input from classmates, relevant material identified through web searches (e.g., Stack Overflow), or assistance from ChatGPT or other AI tools. How did these sources support your own learning in completing this lab?_
 
