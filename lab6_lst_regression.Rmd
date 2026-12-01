@@ -175,10 +175,10 @@ ggplot(lab6_data, aes(x = residuals)) +
 
 
 tm_shape(lab6_data) +
-  tm_polygons(fill = "residuals", style = "fisher", col_alpha = 0) 
+  tm_polygons(fill = "residuals", style = "fisher", palette = "-RdYlBu", col_alpha = 0) 
 ```
 
-According to the histogram, the distribution is relatively normal; however, there is a tail at both ends of the graph. Areas along the coast are cooler than predicted by the model while areas more inland are warmer than predicted. Additionally, areas where larger cities are located tend to be warmer than what was predicted by the model. 
+According to the histogram, the distribution is relatively normal; however, there is a tail at both ends of the graph. Areas along the coast are warmer than predicted by the model while areas more inland are cooler than predicted. Additionally, areas where larger cities are located tend to be warmer than what was predicted by the model. 
 
 **Question 8** _Assess any issues with multicollinearity or heteroskedastity in this model using the techniques shown in class. Run the appropriate tests and explain what their results show you._
 
