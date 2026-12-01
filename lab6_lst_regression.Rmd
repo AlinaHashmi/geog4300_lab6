@@ -71,43 +71,59 @@ ggplot(hist_data, aes(x = value)) +
   facet_wrap(~ variable, scales = "free", ncol = 3)
 ```
 
-{Your assessment of the variables' normality goes here.}
+The variables that have a normal distribution are LST and NDVI. For LST, this means that tracts of land in California, Oregon, and Washington had average land surface temperatures for the summer from June-August 2021 rather than having extremely hot or extremely cold temperatures during these months. Similarly, these tracts of land also had an average amount of vegetation according to the variable NDVI. On the other hand, the variables elevation, precipitation, slope, and tree cover were all skewed right. We can conclude that these tracts of land are mostly flat with low elevations and gentle slopes, little precipitation during June-August 2021, and low tree canopy coverage. The variable impervious surface, however, has a relatively normal distribution apart from a large spike at the beginning of the graph. This could be rural or forested lands as the entire tract of land is impervious.
 
 **Question 2** _Use tmap to map these same variables using "fisher" as the classification method/style. For an extra challenge, use `tmap_arrange` to plot all maps in a single figure._
 
 ```{r}
-map <- st_read("data/lab6_gee_lstdata.gpkg") 
+lstc_map <- tm_shape(lab6_data) +
+  tm_polygons(col = "lst_c", style = "fisher", col_alpha = 0)
+
+ndvi_map <- tm_shape(lab6_data) +
+  tm_polygons(col = "ndvi", style = "fisher", col_alpha = 0)
+
+impervious_map <- tm_shape(lab6_data) +
+  tm_polygons(col = "impervious_pct", style = "fisher", col_alpha = 0)
+
+treecover_map <- tm_shape(lab6_data) +
+  tm_polygons(col = "tree_cover_pct", style = "fisher", col_alpha = 0)
+
+precip_map <- tm_shape(lab6_data) +
+  tm_polygons(col = "prism_ppt_mm", style = "fisher", col_alpha = 0)
+
+slope_map <- tm_shape(lab6_data) +
+  tm_polygons(col = "slope", style = "fisher", col_alpha = 0)
+
+elevation_map <- tm_shape(lab6_data) +
+  tm_polygons(col = "elevation", style = "fisher", col_alpha = 0)
+
+tmap_arrange(lstc_map, ndvi_map, impervious_map, treecover_map, precip_map, slope_map, elevation_map,
+             ncol = 3, nrow = 3)
 ```
 
 
 **Question 3** _Based on the maps from question 2, summarise major patterns you see in the spatial distribution of these data from any of your variables of interest. How do they appear to be associated with the LST variable?_
 
-{Your response here.}
+One major pattern seen in these graphs is that the coast has lower land surface temperatures which is likely due to its proximity to water. As we move more inland, the land surface temperatures become warmer. Tracts of land with greater vegetation and tree canopy coverage have an inverse relationship with land surface temperature. Areas with the highest amount of vegetation and tree canopy are the exact location where land cover temperatures are the lowest. Southern California tends to be more arid, which is reflected by the precipitation graph and may cause the land surface temperature to be warmer in this area. Slope and elevation also have an affect on land surface temperature as areas with a greater elevation tend to have lower temperatures. Impervious surfaces, however, has a positive relationship with LST as areas with more impervious surfaces have a greater surface temperature.
 
 **Question 4** _Create univariate models for each of the variables listed in question 1, with LST as the dependent variable. Print the summary of each model. Write a summary of those results that indicates the direction, magnitude, and significance for each model coefficient._
 
 ```{r}
-#ndvi 
 ndvi_model <- lm(lst_c ~ ndvi, data = lab6_data_nogeom)
 summary(ndvi_model)
 
-#impervious_pct
 imperviouspct_model <- lm(lst_c ~ impervious_pct, data = lab6_data_nogeom)
 summary(imperviouspct_model)
 
-#tree_cover_pct
 treecover_model <- lm(lst_c ~ tree_cover_pct, data = lab6_data_nogeom)
 summary(treecover_model)
 
-#prism_ppt_mm
 prism_model <- lm(lst_c ~ prism_ppt_mm, data = lab6_data_nogeom)
 summary(prism_model)
 
-#slope
 slope_model <- lm(lst_c ~ slope, data = lab6_data_nogeom)
 summary(slope_model)
 
-#elevation
 elevation_model <- lm(lst_c ~ elevation, data = lab6_data_nogeom)
 summary(elevation_model)
 ```
