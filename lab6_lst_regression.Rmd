@@ -85,7 +85,7 @@ ndvi_map <- tm_shape(lab6_data) +
   tm_polygons(fill = "ndvi", style = "fisher", palette = "Greens", col_alpha = 0)
 
 impervious_map <- tm_shape(lab6_data) +
-  tm_polygons(fill = "impervious_pct", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "impervious_pct", style = "fisher", palette = "Oranges", col_alpha = 0)
 
 treecover_map <- tm_shape(lab6_data) +
   tm_polygons(fill = "tree_cover_pct", style = "fisher", palette = "Greens", col_alpha = 0)
@@ -94,10 +94,10 @@ precip_map <- tm_shape(lab6_data) +
   tm_polygons(fill = "prism_ppt_mm", style = "fisher", palette = "Blues", col_alpha = 0)
 
 slope_map <- tm_shape(lab6_data) +
-  tm_polygons(fill = "slope", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "slope", style = "fisher", palette = "Oranges", col_alpha = 0)
 
 elevation_map <- tm_shape(lab6_data) +
-  tm_polygons(fill = "elevation", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "elevation", style = "fisher", palette = "Oranges", col_alpha = 0)
 
 tmap_arrange(lstc_map, ndvi_map, impervious_map, treecover_map, precip_map, slope_map, elevation_map,
              ncol = 3, nrow = 3)
@@ -196,11 +196,11 @@ I believe this model provides somewhat meaningful results. According to the R^2 
 
 **Disclosure of assistance:** _Besides class materials, what other sources of assistance did you use while completing this lab? These can include input from classmates, relevant material identified through web searches (e.g., Stack Overflow), or assistance from ChatGPT or other AI tools. How did these sources support your own learning in completing this lab?_
 
-{Response here.}
+I used https://r-tmap.github.io/tmap/reference/tmap_arrange.html to help me better understand how to write the code for tmap_arrange. Additionally, I used Google's AI Overview to figure out how to change the color scheme and borders for the map. I also used the AI Overview to understand facet wrapping for histograms. These sources helped me better understand how I can better visualize data in R.
 
 **Lab reflection:** _How do you feel about the work you did on this lab? Was it easy, moderate, or hard? What were the biggest things you learned by completing it?_
 
-{Discussion here.}
+I feel very good about the work I did on this lab. I definitely took the time to understand the outputs for the models to write thorough explanations. This lab was much more difficult than previous labs and the analysis was a lot more tedious. I got a better understanding of what the coefficients, R^2 values, and p-values represent and feel more confident interpreting model summaries.
 
 
 **Challenge question**
