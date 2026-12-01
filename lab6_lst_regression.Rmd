@@ -12,9 +12,11 @@ knitr::opts_chunk$set(echo = TRUE)
 ## Regression
 
 ```{r setup, message=FALSE, warning=FALSE}
+#install.packages(c("car","lmtest"))
 library(sf)
 library(tidyverse)
 library(tmap)
+library(car)
 ```
 
 **Overview:**
@@ -176,15 +178,15 @@ tm_shape(lab6_data) +
   tm_polygons(fill = "residuals", style = "fisher", col_alpha = 0) 
 ```
 
-{Summary goes here}
+According to the histogram, the distribution is relatively normal; however, there is a tail at both ends of the graph. Areas along the coast are cooler than predicted by the model while areas more inland are warmer than predicted. Additionally, areas where larger cities are located tend to be warmer than what was predicted by the model. 
 
 **Question 8** _Assess any issues with multicollinearity or heteroskedastity in this model using the techniques shown in class. Run the appropriate tests and explain what their results show you._
 
 ```{r}
-#Code goes here
+vif(model_multivariate)
 ```
 
-{Interpretation goes here}
+The values for the variables are all under 2.7, which are considered to be low as any value greater than 4 or 5 signifies multicollinearity. This means that there is not an issue with multicollinearity and the variables do not have a strong linear relationship with each other.
 
 **Question 9** _How would you summarise the results of this model in a sentence or two? In addition, looking at the full model and your diagnostics, do you feel this is a model that provides meaningful results? Explain your answer. As part of your answer, consider that NDVI (or tree cover), impervious surface, and LST are all derived from satellite data, and that neighboring tracts tend to have similar values. How might each of these affect how you interpret the model?_
 
