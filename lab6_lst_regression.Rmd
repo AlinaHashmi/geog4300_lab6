@@ -190,8 +190,9 @@ The values for the variables are all under 2.7, which are considered to be low a
 
 **Question 9** _How would you summarise the results of this model in a sentence or two? In addition, looking at the full model and your diagnostics, do you feel this is a model that provides meaningful results? Explain your answer. As part of your answer, consider that NDVI (or tree cover), impervious surface, and LST are all derived from satellite data, and that neighboring tracts tend to have similar values. How might each of these affect how you interpret the model?_
 
-{Discussion here.}
+After running the multivariate model, tree canopy coverage and slope are the two variables that have the most affect on cooling land surface temperatures while precipitation has slightly less of an affect on land surface temperatures compared to the other variables. On the other hand, elevation has a slight positive correlation with land surface temperatures and tends to increase surface temperatures as elevations increase. 
 
+I believe this model provides somewhat meaningful results. According to the R^2 values, which is a measure of goodness of fit, 65% of the findings can be explained by the model. This is an average value for R^2 meaning that this model is not the greatest fit but is still adequate.
 
 **Disclosure of assistance:** _Besides class materials, what other sources of assistance did you use while completing this lab? These can include input from classmates, relevant material identified through web searches (e.g., Stack Overflow), or assistance from ChatGPT or other AI tools. How did these sources support your own learning in completing this lab?_
 
