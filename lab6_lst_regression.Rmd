@@ -128,17 +128,17 @@ elevation_model <- lm(lst_c ~ elevation, data = lab6_data_nogeom)
 summary(elevation_model)
 ```
 
-NDVI: The direction of the coefficient is negative with a magnitude of -25.01. It is statistically significant as the p-value is <2e-16. This means that for every unit increase in vegetation, the land surface temperature decreases by 25.01 degrees celsius.
+NDVI: The direction of the coefficient is negative with a magnitude of -25.01. It is statistically significant as the p-value is <2e-16. This means that for every unit increase in vegetation, the land surface temperature decreases by 25.01 degrees celsius. This model explains 47% of the findings as the R^2 is 0.4776.
 
-Impervious surfaces: The direction of the coefficient is positive with a magnitude of 0.053. It is statistically significant as the p-value is <2e-16. This means that for every 1% increase in impervious surfaces, the land surface temperature increases by 0.053 degrees celsius.
+Impervious surfaces: The direction of the coefficient is positive with a magnitude of 0.053. It is statistically significant as the p-value is <2e-16. This means that for every 1% increase in impervious surfaces, the land surface temperature increases by 0.053 degrees celsius. This model explains 4.8% of the findings as the R^2 is 0.048.
 
-Tree canopy cover: The direction of the coefficient is negative with a magnitude of 0.377. It is statistically significant as the p-value is <2e-16. This means that for every 1% increase in tree canopy coverage, the land surface temperature decreases by 0.377 degrees celsius.
+Tree canopy cover: The direction of the coefficient is negative with a magnitude of 0.377. It is statistically significant as the p-value is <2e-16. This means that for every 1% increase in tree canopy coverage, the land surface temperature decreases by 0.377 degrees celsius. This model explains 58% of the findings as the R^2 is 0.5869.
 
-Precipitation: The direction of the coefficient is negative with a magnitude of 0.149. It is statistically significant as the p-value is <2e-16. This means that for for every 1 mm increase in precipitation, the land surface temperature decreases by 0.149 degrees celsius.
+Precipitation: The direction of the coefficient is negative with a magnitude of 0.149. It is statistically significant as the p-value is <2e-16. This means that for for every 1 mm increase in precipitation, the land surface temperature decreases by 0.149 degrees celsius. This model explains 29% of the findings as the R^2 is 0.2952.
 
-Slope: The direction of the coefficient is negative with a magnitude of 0.565. It is statistically significant as the p-value is <2e-16. This means that for every 1 degree increase in slope, the land surface temperature decreases by 0.565 degrees celsius.
+Slope: The direction of the coefficient is negative with a magnitude of 0.565. It is statistically significant as the p-value is <2e-16. This means that for every 1 degree increase in slope, the land surface temperature decreases by 0.565 degrees celsius. This model explains 13% of the findings as the R^2 is 0.1306.
 
-Elevation: The direction of the coefficient is positive with a magnitude of 3.035e-03. It is statistically significant as the p-value is <2e-16. This means that for every 1 meter increase in elevation, the land surface temperature increases by 3.035e-03 degrees celsius.
+Elevation: The direction of the coefficient is positive with a magnitude of 3.035e-03. It is statistically significant as the p-value is <2e-16. This means that for every 1 meter increase in elevation, the land surface temperature increases by 3.035e-03 degrees celsius. This model explains 1.7% of the findings as the R^2 is 0.01777.
 
 **Question 5** _Create a multivariate regression model with the variables of interest, choosing EITHER NDVI or tree cover (but not both), since both measure vegetation. You may also choose to leave out any variables that were insignificant in Q4. Use the univariate models as your guide. Print the summary of the model._
 
