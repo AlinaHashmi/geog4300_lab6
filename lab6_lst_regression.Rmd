@@ -77,25 +77,25 @@ The variables that have a normal distribution are LST and NDVI. For LST, this me
 
 ```{r}
 lstc_map <- tm_shape(lab6_data) +
-  tm_polygons(col = "lst_c", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "lst_c", style = "fisher", col_alpha = 0)
 
 ndvi_map <- tm_shape(lab6_data) +
-  tm_polygons(col = "ndvi", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "ndvi", style = "fisher", col_alpha = 0)
 
 impervious_map <- tm_shape(lab6_data) +
-  tm_polygons(col = "impervious_pct", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "impervious_pct", style = "fisher", col_alpha = 0)
 
 treecover_map <- tm_shape(lab6_data) +
-  tm_polygons(col = "tree_cover_pct", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "tree_cover_pct", style = "fisher", col_alpha = 0)
 
 precip_map <- tm_shape(lab6_data) +
-  tm_polygons(col = "prism_ppt_mm", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "prism_ppt_mm", style = "fisher", col_alpha = 0)
 
 slope_map <- tm_shape(lab6_data) +
-  tm_polygons(col = "slope", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "slope", style = "fisher", col_alpha = 0)
 
 elevation_map <- tm_shape(lab6_data) +
-  tm_polygons(col = "elevation", style = "fisher", col_alpha = 0)
+  tm_polygons(fill = "elevation", style = "fisher", col_alpha = 0)
 
 tmap_arrange(lstc_map, ndvi_map, impervious_map, treecover_map, precip_map, slope_map, elevation_map,
              ncol = 3, nrow = 3)
@@ -165,7 +165,15 @@ An R^2 of 0.6528 tells us that model explains 65% of our findings. Additionally,
 **Question 7** _Use a histogram and a map to assess the normality of residuals and any spatial autocorrelation. Summarise any notable patterns that you see._
 
 ```{r}
-#Code goes here
+lab6_data <- lab6_data %>%
+  mutate(residuals = resid(model_multivariate))
+  
+ggplot(lab6_data, aes(x = residuals)) +
+  geom_histogram()
+
+
+tm_shape(lab6_data) +
+  tm_polygons(fill = "residuals", style = "fisher", col_alpha = 0) 
 ```
 
 {Summary goes here}
